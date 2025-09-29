@@ -13,7 +13,7 @@
 %global bin_name conmonrs
 
 Name: conmon-rs
-Version: 0.6.6
+Version: 0.7.1
 Release: 1%{?dist}
 Summary: Container monitor in Rust
 License: ASL 2.0 and BSD and ISC and MIT
@@ -49,6 +49,9 @@ ExclusiveArch: %{rust_arches}
 %{_bindir}/%{bin_name}
 
 %changelog
+* Mon Sep 29 2025 Dennis Gilmore <dennis@ausil.us> - 0.7.1-1
+- update to 0.7.1
+
 * Fri Oct 25 2024 Dennis Gilmore <dennis@ausil.us> - 0.6.6-1
 - update to 0.6.6
 
