@@ -7,7 +7,7 @@
 %global git_tree_state  clean
 %global criocli_path    ""
 
-Version:        1.36.1
+Version:        1.36.2
 
 %if 0%{?rhel} && 0%{?rhel} <= 10
 %define gobuild(o:) %{expand:
@@ -187,6 +187,9 @@ install -dp %{buildroot}%{_sharedstatedir}/containers
 %{_datadir}/zsh/site-functions/_%{service_name}*
 
 %changelog
+* Tue Jul 7 2026 Dennis Gilmore <dgilmore@redhat.com> - 0:1.36.2-1
+- update to 1.36.2
+
 * Tue Jun 16 2026 Dennis Gilmore <dgilmore@redhat.com> - 0:1.36.1-1
 - update to 1.36.1
 
