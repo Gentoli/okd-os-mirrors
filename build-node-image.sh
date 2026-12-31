@@ -16,23 +16,8 @@ fi
 
 source /etc/os-release
 
-# add repos from the src repo into `/etc/yum.repos.d` so dnf sees them
-if [ "$ID" = centos ]; then
-    centos_major_version=${VERSION_ID%%.*}
-    cat "/run/src/c${centos_major_version}s.repo" >> /etc/yum.repos.d/git.repo
-else
-    cat /run/src/*.repo >> /etc/yum.repos.d/git.repo
-fi
-
-# XXX: For SCOS, only allow certain packages to come from ART; everything else
-# should come from CentOS. We should eventually sever this.
-if [ $ID = centos ]; then
-    # this says: "if the line starts with [.*], turn off printing. if the line starts with [our-repo], turn it on."
-    awk "/\[.*\]/{p=0} /\[rhel-9.8-server-ose-4.22\]/{p=1} p" /etc/yum.repos.d/*.repo > /etc/yum.repos.d/okd.repo.tmp
-    sed -i -e 's,\[rhel-9.8-server-ose-4.22\],\[rhel-9.8-server-ose-4.22-okd\],' /etc/yum.repos.d/okd.repo.tmp
-    echo 'includepkgs=openshift-*,ose-aws-ecr-*,ose-azure-acr-*,ose-gcp-gcr-*,ose-crio-* ' >> /etc/yum.repos.d/okd.repo.tmp
-    mv /etc/yum.repos.d/okd.repo{.tmp,}
-fi
+# okd-os supplies the complete set via the Containerfile secret.
+test -s /etc/yum.repos.d/secret.repo
 
 # XXX: patch cri-o spec to use tmpfiles
 # https://github.com/CentOS/centos-bootc/issues/393
