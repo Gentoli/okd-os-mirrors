@@ -170,6 +170,9 @@ postprocess:
       rm -f /etc/.pwd.lock /etc/group- /etc/gshadow- /etc/shadow- /etc/passwd-
       rm -f /etc/selinux/targeted/*.LOCK
       # cache, logs, etc...
+      test -s /var/lib/dnf/history.sqlite
+      mkdir -p /usr/share/okd-provenance
+      cp /var/lib/dnf/history.sqlite* /etc/yum.repos.d/secret.repo /usr/share/okd-provenance/
       rm -rf /var && mkdir /var
       # All the entries here should instead be part of their respective
       # packages. But we carry them here for now to maintain compatibility.
