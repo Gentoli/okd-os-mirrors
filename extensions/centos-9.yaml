@@ -8,13 +8,12 @@
 
 repos:
   - c9s-sig-nfv
-  # Some of the extensions here have version bindings to host packages. Add the
-  # mirrors since those retain multiple versions of packages in case the latest
-  # compose has already moved since the last base image build.
-  - c9s-baseos-mirror
-  - c9s-appstream-mirror
-  - c9s-nfv-mirror
-  - c9s-rt-mirror
+  # These repositories retain multiple package versions for extensions whose
+  # package versions are bound to the host.
+  - c9s-baseos
+  - c9s-appstream
+  - c9s-nfv
+  - c9s-rt
 
 extensions:
   # https://issues.redhat.com/browse/RFE-4177
@@ -66,7 +65,7 @@ extensions:
       - x86_64
     repos:
       # this is not available on all arches, so keep here and not in the global repo list
-      - c9s-nfv
+      - c9s-rt
     packages:
       - kernel-rt-core
       - kernel-rt-modules
