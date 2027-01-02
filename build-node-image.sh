@@ -14,21 +14,12 @@ if [ "${OPENSHIFT_CI}" != 0 ]; then
     /run/src/ci/get-ocp-repo.sh /etc/yum.repos.d/ocp.repo
 fi
 
-# add all the repos from the src repo and the optional mounted secret
-# into `/etc/yum.repos.d` so dnf sees them
-cat /run/src/*.repo >> /etc/yum.repos.d/git.repo
-if [ -f /run/yumrepos.repo ]; then
-    cat /run/yumrepos.repo >> /etc/yum.repos.d/git.repo
-fi
-
 source /etc/os-release
 
-# XXX: For SCOS, only allow certain packages to come from ART; everything else
-# should come from CentOS. We should eventually sever this.
-if [ $ID = centos ]; then
-    OPENSHIFT_ART_REPO_NAME=${YUM_REPO_NAMES/*,/} # ART repo == the last repo in the list
-    dnf config-manager --save \
-        --setopt="${OPENSHIFT_ART_REPO_NAME}.includepkgs=openshift-*,ose-aws-ecr-*,ose-azure-acr-*,ose-gcp-gcr-*,ose-crio-*"
+# Use the complete repository policy supplied by the build for CentOS Stream 9.
+if [ "$ID" = centos ] && [ "${VERSION_ID%%.*}" = 9 ]; then
+    test -s /run/yumrepos.repo
+    cp /run/yumrepos.repo /etc/yum.repos.d/secret.repo
 fi
 
 # XXX: patch cri-o spec to use tmpfiles
@@ -55,8 +46,17 @@ dnf --repo="${YUM_REPO_NAMES}" install --nobest -y \
 # note `redhat.repo` gets created when you run dnf (via subscription-manager plugin),
 # so we'll clean that up too.
 dnf --disablerepo=* versionlock clear
+
+# Preserve the build policy and DNF history before removing repos and /var.
+mkdir -p /usr/share/okd-provenance
+test -s /var/lib/dnf/history.sqlite
+cp -a /var/lib/dnf/history.sqlite* /usr/share/okd-provenance/
+if [ -f /etc/yum.repos.d/secret.repo ]; then
+    cp -a /etc/yum.repos.d/secret.repo /usr/share/okd-provenance/
+fi
+
 dnf clean all
-rm -vf /etc/yum.repos.d/{ocp,git,redhat}.repo
+rm -vf /etc/yum.repos.d/{ocp,redhat,secret}.repo
 
 
 # --- postprocess steps ---
