@@ -1,0 +1,3 @@
+rpms/crio-credential-provider-4.22
+https://github.com/openshift/crio-credential-provider.git
+release-4.22
