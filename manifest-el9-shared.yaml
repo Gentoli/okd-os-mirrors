@@ -24,9 +24,9 @@ packages:
 
 # Arch specific packages that we need to keep the same package set in EL9.
 conditional-include:
-  # Couldn't include fwupd-plugin-flashrom above because s390x
-  # doesn't have that package.
-  - if: basearch != "s390x"
+  # fwupd-plugin-flashrom is unavailable in CentOS Stream 9; s390x does not
+  # have the package in RHEL either.
+  - if: basearch != "s390x" and osversion != "centos-9"
     include:
       packages:
         - fwupd-plugin-flashrom
