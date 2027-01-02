@@ -12,6 +12,7 @@
 %{!?release: %global release 1}
 
 Name: crio-credential-provider
+Provides: ose-crio-credential-provider
 Version: %{version}
 Release: %{release}%{?dist}
 Summary: CRI-O kubelet image credential provider
